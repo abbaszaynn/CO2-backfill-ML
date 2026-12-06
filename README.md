@@ -22,7 +22,7 @@ pip install -r requirements.txt
 | Step | Command | Time | Output |
 |---|---|---|---|
 | 1. Rebuild the training data from the raw file | `python paper/clean_data.py` | seconds | checks it equals `co2_backfill_train.csv` |
-| 2. All results: tables and Figs. res1-res4 | `python paper/reproduce_results.py` | ~15 min | `paper/outputs/results.xlsx`, `paper/outputs/res*.pdf` |
+| 2. All results: tables and Figs. res1-res4 | `python paper/reproduce_results.py` | ~8 min | `paper/outputs/results.xlsx`, `paper/outputs/res*.pdf` |
 | 3. Choice of the GP smoothness limits | `python paper/compare_gp_settings.py` | ~45 min (4 cores) | `paper/outputs/gp_settings_comparison.csv` |
 
 Where each paper item comes from:
@@ -36,6 +36,12 @@ Where each paper item comes from:
 | Fig. res3 and peak-test numbers | `paper/reproduce_results.py` | `res3_peak_test.pdf`; sheet `3_Peak_test` |
 | Fig. res4 and Table "Optimum injection time" | `paper/reproduce_results.py` | `res4_final_model.pdf`; sheets `4_Final_optimum`, `5_Final_curves` |
 | GP limits (time length scale >= 5 min, noise >= 0.05), section "Gaussian process surrogate" | `paper/compare_gp_settings.py` | `gp_settings_comparison.csv` |
+
+What the GP-limits comparison shows: with no limit on the time length scale (1 min), the 95% interval for the
+optimum is 14-15 min wide; a 2.5 min limit loses the optimum (found at about 3.4 min); limits of 5 and 10 min both
+find it for every recipe with intervals of about 4 min (GP + quadratic trend). The 5 min limit is the smallest that
+works for both GP variants. The noise floor of 0.05 matters mainly for the plain GP (leave-one-time-out R2 of -1.80
+without it at 5 min, 0.68 with it).
 
 The pre-computed outputs are included in `paper/outputs/`, so results can be checked without running anything.
 `CO2_backfill_ML_Colab.ipynb` is a step-by-step walkthrough of the same analysis that also runs in Google Colab.

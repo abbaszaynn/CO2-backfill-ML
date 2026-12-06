@@ -12,13 +12,19 @@
 !co2_backfill_train.csv
 !data/
 !data/raw_preliminary_dataset.xlsx
+# measured data digitised from Hussain et al. (2025), used by the reanalysis paper
+!data/jcp2025_*.csv
 !paper/
 !paper/*.py
+!paper/ANALYSIS_PLAN.md
+!paper/outputs_measured/
+!paper/outputs_measured/results.xlsx
+!paper/outputs_measured/numbers.json
 !paper/outputs/
 !paper/outputs/*.pdf
 !paper/outputs/*.png
 !paper/outputs/*.xlsx
-!paper/outputs/*.csv
+!paper/outputs/gp_settings_comparison.csv
 !Dockerfile
 !.dockerignore
 !make_package.py

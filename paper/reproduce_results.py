@@ -1,6 +1,6 @@
 """Reproduce every number, table and figure of the paper's results section (preliminary data).
 
-Run from the repository root:  python paper/reproduce_results.py      (about 10-15 minutes)
+Run from the repository root:  python paper/reproduce_results.py      (about 8 minutes)
 
 Outputs in paper/outputs/:
   results.xlsx           tables: random split, leave-one-time-out, peak test, optimum, final curves, data
@@ -191,8 +191,8 @@ if __name__ == "__main__":
 
     with pd.ExcelWriter(os.path.join(OUT, "results.xlsx")) as xw:
         for name, t in [("1_Random_split", rs), ("2_Leave_one_time_out", loto), ("3_Peak_test", peak)]:
-            t.round(3).to_excel(xw, sheet_name=name)
-        opt.round(3).to_excel(xw, sheet_name="4_Final_optimum", index=False)
+            t.round(6).to_excel(xw, sheet_name=name)
+        opt.round(6).to_excel(xw, sheet_name="4_Final_optimum", index=False)
         fcurves.round(3).to_excel(xw, sheet_name="5_Final_curves", index=False)
         df.to_excel(xw, sheet_name="6_Train_data", index=False)
     fig_dataset(raw); fig_scores(rs, loto); fig_peak(df, peak, curves); fig_final(df, opt, fcurves)

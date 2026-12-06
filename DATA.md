@@ -13,15 +13,31 @@ The materials, mixing, CO2 injection set-up and porosity test (low-field NMR) ar
 
 **Important:** this is a *preliminary* file. Its records are not independent specimen measurements: they follow
 a reference curve with fixed factors for cement ratio, stirring speed and flow rate, contain no replicates, and
-include values filled in between and beyond the tested injection times (see the paper, results section "Preliminary dataset and pre-processing").
-The analysis will be repeated on the specimen-level laboratory data when it is available.
+include values filled in between and beyond the tested injection times. The paper therefore uses it only in its
+Supplementary Section S1, as a caution; every result in the main text comes from the measured data below.
 
-## Files
+## Measured data (used by the paper)
+
+No raw laboratory files exist beyond the published article, so the measured values were taken from it:
+printed values as printed, and values shown only in figures digitised by `paper/digitize_jcp2025.py`, which reads the
+images embedded in the article, calibrates each axis and locates every marker or bar pixel by pixel. The digitised UCS
+values reproduce every UCS value printed in the article within 0.01 MPa. The article itself is not redistributed.
+
+| File | What it is |
+|---|---|
+| `data/jcp2025_ucs_specimens.csv` | 28-day UCS of all 30 specimens (10 injection times x 3). `ucs_mpa` is used; `ucs_mpa_fig10_top` keeps the 20-min values of the top panel of Fig. 10 of the article, which repeat the 0-min specimens (used only in a sensitivity run). |
+| `data/jcp2025_fresh_and_depth.csv` | Initial and final setting time (final: text and figure values, which disagree), mini-slump, carbonation depth (mean, SD) and reported CO2 uptake, per sample. |
+| `data/jcp2025_tga_curves.csv` | TG curves (mass %, against temperature) of the 0-, 5- and 10-min specimens, with the line width of each curve in pixels. |
+| `data/jcp2025_digitisation_check.csv` | Digitised values against the values printed in the article. |
+| `paper/ANALYSIS_PLAN.md` | Analysis plan, written before any model was fitted, with the changes recorded after the results. |
+| `paper/outputs_measured/results.xlsx`, `numbers.json` | All results of `python paper/analysis_jcp2025.py` (about 25 min). |
+
+## Preliminary file
 
 | File | What it is |
 |---|---|
 | `data/raw_preliminary_dataset.xlsx` | The file as received (sheet `Cleaned_Data`: 500 records, 21 columns; sheets `Cleaning_Summary` and `Feature_Definitions` describe how it was prepared before we received it). |
-| `co2_backfill_train.csv` | The data used for every model in the paper and the app: 786 records, 81 recipes. Rebuilt exactly by `python paper/clean_data.py`. |
+| `co2_backfill_train.csv` | The 786-record table built from it (81 recipes), used in Supplementary Section S1 and by the app. Rebuilt exactly by `python paper/clean_data.py`. |
 
 ## Cleaning steps (`paper/clean_data.py`)
 
